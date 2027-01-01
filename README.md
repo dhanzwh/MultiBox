@@ -10,7 +10,7 @@ Separate logins, cookies and settings for every copy. Save the copies you want t
 
 [![Download](https://img.shields.io/github/v/release/uranrog-01/MultiBox?label=Download&color=d97706&style=for-the-badge)](https://github.com/uranrog-01/MultiBox/releases/latest)
 [![Website](https://img.shields.io/badge/Website-MultiBox-1a140e?style=for-the-badge)](https://uranrog-01.github.io/MultiBox/)
-[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078d4?style=for-the-badge)](#requirements)
+[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64%20%7C%20ARM64-0078d4?style=for-the-badge)](#requirements)
 [![Build](https://img.shields.io/github/actions/workflow/status/uranrog-01/MultiBox/build.yml?branch=main&label=Build&style=for-the-badge)](https://github.com/uranrog-01/MultiBox/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
@@ -59,9 +59,9 @@ MultiBox needs no admin rights, drivers or virtual machine. It is portable: one 
 
 ## Quick start
 
-**Installer (recommended)** — download **`MultiBox-Setup-v…-win-x64.exe`** from [Releases](https://github.com/uranrog-01/MultiBox/releases/latest) and run it. One wizard installs MultiBox, adds shortcuts, and registers a proper uninstaller.
+**Installer (recommended)** — download **`MultiBox-Setup-v…-win-arm64.exe (Windows ARM64) or MultiBox-Setup-v…-win-x64.exe (x64)`** from [Releases](https://github.com/uranrog-01/MultiBox/releases/latest) and run it. One wizard installs MultiBox, adds shortcuts, and registers a proper uninstaller.
 
-**Portable (no install)** — download the setup and extract it anywhere with `MultiBox-Setup-…-win-x64.exe --extract-to <folder>`, then run `MultiBox.exe` from that folder. Nothing is written outside it.
+**Portable (no install)** — download the setup and extract it anywhere with `MultiBox-Setup-…-win-arm64.exe / MultiBox-Setup-…-win-x64.exe --extract-to <folder>`, then run `MultiBox.exe` from that folder. Nothing is written outside it.
 
 Then:
 
@@ -194,7 +194,7 @@ Sessions: `%LOCALAPPDATA%\MultiBox\Vaults`. Saved profiles: `%LOCALAPPDATA%\Mult
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit
+- Windows 10 or 11, 64-bit (x64 or ARM64)
 - Nothing else for the release build: the .NET runtime is included. Microsoft Edge WebView2 Runtime is preinstalled on current Windows.
 
 ## Build from source
@@ -207,7 +207,7 @@ cd MultiBox
 dotnet build -c Release
 
 # Single-file, self-contained build
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish
+dotnet publish -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -o ./publish
 
 # Or use the one-click builder — it reads the version from MultiBox.csproj
 .\build.bat            # dist\MultiBox-Setup-v<version>-win-x64.exe  (double-clickable)
