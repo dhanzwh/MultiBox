@@ -1,15 +1,15 @@
 # Builds a clean release package: dist\MultiBox-v<version>-$RuntimeIdentifier.zip plus its SHA-256.
 # Usage (from the repository root):  pwsh -File build-release.ps1
-$ErrorActionPreference = 'Stop'
 param(
     [ValidateSet('win-x64', 'win-arm64')]
     [string]$RuntimeIdentifier = 'win-x64'
 )
 
+$ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 $version = ([xml](Get-Content MultiBox.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
-$name = "MultiBox-v$version-win-x64"
+$name = "MultiBox-v$version-$RuntimeIdentifier"
 $stage = Join-Path $PSScriptRoot "dist\$name"
 $zip = Join-Path $PSScriptRoot "dist\$name.zip"
 
@@ -35,7 +35,7 @@ function Remove-Stale([string]$Path, [switch]$Recurse)
 Remove-Stale -Path $stage -Recurse
 Remove-Stale -Path $zip
 
-dotnet publish MultiBox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -o $stage
+dotnet publish MultiBox.csproj -c Release -r $RuntimeIdentifier --self-contained true -p:PublishSingleFile=true -p:DebugType=None -o $stage
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
 
 # Package-reference documentation and debug files are for developers, not users.
