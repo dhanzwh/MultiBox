@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'port/windows-arm64']
   pull_request:
   workflow_dispatch:
 
@@ -23,7 +23,10 @@ jobs:
         run: dotnet build MultiBox.csproj -c Release
 
       - name: Publish single-file x64
-        run: dotnet publish MultiBox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -o out
+        run: dotnet publish MultiBox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -o out/win-x64
+
+      - name: Publish single-file ARM64
+        run: dotnet publish MultiBox.csproj -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -o out/win-arm64
 
       - name: Remove developer-only files
         shell: pwsh
@@ -31,7 +34,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MultiBox-win-x64
+          name: MultiBox-win-x64-and-arm64
           path: out
           retention-days: 14
 
@@ -44,15 +47,19 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      # Publishes the app, packs it into the embedded payload, then builds the single-file setup exe.
-      - name: Build setup installer
+      # Each installer embeds an app payload built for the same architecture.
+      - name: Build x64 setup installer
         shell: pwsh
-        run: ./build-setup.ps1
+        run: ./build-setup.ps1 -RuntimeIdentifier win-x64
+
+      - name: Build ARM64 setup installer
+        shell: pwsh
+        run: ./build-setup.ps1 -RuntimeIdentifier win-arm64
 
       - name: Smoke-test the setup executable
         shell: pwsh
         run: |
-          $exe = Get-ChildItem dist -Filter 'MultiBox-Setup-*.exe' | Select-Object -First 1
+          $exe = Get-ChildItem dist -Filter 'MultiBox-Setup-*-win-x64.exe' | Select-Object -First 1
           if (-not $exe) { throw 'Setup executable was not produced' }
           Write-Host "Found $($exe.Name) ($([math]::Round($exe.Length/1MB,1)) MB)"
 
@@ -67,7 +74,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MultiBox-Setup-win-x64
+          name: MultiBox-Setup-win-x64-and-arm64
           path: |
             dist/MultiBox-Setup-*.exe
             dist/MultiBox-Setup-*.exe.sha256
