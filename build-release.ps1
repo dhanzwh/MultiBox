@@ -1,4 +1,4 @@
-# Builds a clean release package: dist\MultiBox-v<version>-$RuntimeIdentifier.zip plus its SHA-256. plus its SHA-256.
+# Builds a clean release package: dist\MultiBox-v<version>-$RuntimeIdentifier.zip plus its SHA-256.
 # Usage (from the repository root):  pwsh -File build-release.ps1
 param(
     [ValidateSet('win-x64', 'win-arm64')]
