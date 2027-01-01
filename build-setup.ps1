@@ -1,11 +1,13 @@
-﻿# Builds the modern MultiBox setup: dist\MultiBox-Setup-v<version>-win-x64.exe plus its SHA-256.
+﻿# Builds the modern MultiBox setup: dist\MultiBox-Setup-v<version>-$RuntimeIdentifier.exe plus its SHA-256.
 #
 #   pwsh -File build-setup.ps1              full build (publish app, pack payload, build setup exe)
 #   pwsh -File build-setup.ps1 -SkipApp     reuse the existing payload (setup UI work only)
 #
 # The setup exe is a single self-contained file with the whole MultiBox app embedded inside it.
 param(
-    [switch]$SkipApp
+    [switch]$SkipApp,
+    [ValidateSet('win-x64', 'win-arm64')]
+    [string]$RuntimeIdentifier = 'win-x64'
 )
 
 $ErrorActionPreference = 'Stop'
