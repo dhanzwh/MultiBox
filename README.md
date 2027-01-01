@@ -8,7 +8,7 @@
 
 Separate logins, cookies and settings for every copy. Save the copies you want to keep, wipe the rest with one click.
 
-[![Download](https://img.shields.io/github/v/release/uranrog-01/MultiBox?label=Download&color=d97706&style=for-the-badge)](https://github.com/uranrog-01/MultiBox/releases/latest)
+[![Download](https://img.shields.io/github/v/release/uranrog-01/MultiBox?label=Download&color=d97706&style=for-the-badge)](https://github.com/dhanzwh/MultiBox/releases/latest)
 [![Website](https://img.shields.io/badge/Website-MultiBox-1a140e?style=for-the-badge)](https://uranrog-01.github.io/MultiBox/)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64%20%7C%20ARM64-0078d4?style=for-the-badge)](#requirements)
 [![Build](https://img.shields.io/github/actions/workflow/status/uranrog-01/MultiBox/build.yml?branch=main&label=Build&style=for-the-badge)](https://github.com/uranrog-01/MultiBox/actions/workflows/build.yml)
@@ -59,9 +59,9 @@ MultiBox needs no admin rights, drivers or virtual machine. It is portable: one 
 
 ## Quick start
 
-**Installer (recommended)** — download **`MultiBox-Setup-v…-win-arm64.exe (Windows ARM64) or MultiBox-Setup-v…-win-x64.exe (x64)`** from [Releases](https://github.com/uranrog-01/MultiBox/releases/latest) and run it. One wizard installs MultiBox, adds shortcuts, and registers a proper uninstaller.
+**Installer (recommended)** — download the installer matching your Windows architecture: `MultiBox-Setup-v…-win-arm64.exe` for Windows ARM64 or `MultiBox-Setup-v…-win-x64.exe` for Windows x64. One wizard installs MultiBox, adds shortcuts, and registers a proper uninstaller.
 
-**Portable (no install)** — download the setup and extract it anywhere with `MultiBox-Setup-…-win-arm64.exe / MultiBox-Setup-…-win-x64.exe --extract-to <folder>`, then run `MultiBox.exe` from that folder. Nothing is written outside it.
+**Portable (no install)** — download the setup matching your architecture and extract it with `MultiBox-Setup-v…-win-arm64.exe --extract-to <folder>` or `MultiBox-Setup-v…-win-x64.exe --extract-to <folder>`, then run `MultiBox.exe` from that folder.
 
 Then:
 
@@ -207,7 +207,16 @@ cd MultiBox
 dotnet build -c Release
 
 # Single-file, self-contained build
-dotnet publish -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -o ./publish
+dotnet publish MultiBox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish-x64
+
+# Native Windows ARM64
+ dotnet publish MultiBox.csproj -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -o ./publish-arm64
+
+# Architecture-specific setup installer (default is win-x64)
+ pwsh -File ./build-setup.ps1 -RuntimeIdentifier win-arm64
+
+# Architecture-specific portable ZIP
+ pwsh -File ./build-release.ps1 -RuntimeIdentifier win-arm64
 
 # Or use the one-click builder — it reads the version from MultiBox.csproj
 .\build.bat            # dist\MultiBox-Setup-v<version>-win-x64.exe  (double-clickable)
