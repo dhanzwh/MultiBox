@@ -1,6 +1,11 @@
-# Builds a clean release package: dist\MultiBox-v<version>-win-x64.zip plus its SHA-256.
+# Builds a clean release package: dist\MultiBox-v<version>-$RuntimeIdentifier.zip plus its SHA-256.
 # Usage (from the repository root):  pwsh -File build-release.ps1
 $ErrorActionPreference = 'Stop'
+param(
+    [ValidateSet('win-x64', 'win-arm64')]
+    [string]$RuntimeIdentifier = 'win-x64'
+)
+
 Set-Location $PSScriptRoot
 
 $version = ([xml](Get-Content MultiBox.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
