@@ -23,7 +23,7 @@ if ($fv -and $fv -ne $version -and -not $fv.StartsWith("$version."))
     Write-Warning "FileVersion in MultiBox.csproj is $fv but Version is $version. Update AssemblyVersion/FileVersion too so the exe metadata matches the setup."
 }
 
-$name = "MultiBox-Setup-v$version-win-x64"
+$name = "MultiBox-Setup-v$version-$RuntimeIdentifier"
 $appStage = Join-Path $PSScriptRoot "dist\app-payload"
 $setupOut = Join-Path $PSScriptRoot "dist\$name"
 $setupExe = Join-Path $setupOut "MultiBox.Setup.exe"
@@ -58,7 +58,7 @@ if (-not $SkipApp) {
     Write-Host "[1/4] Publishing MultiBox app..." -ForegroundColor Cyan
     Remove-Stale -Path $appStage -Recurse
 
-    dotnet publish MultiBox.csproj -c Release -r win-x64 --self-contained true `
+    dotnet publish MultiBox.csproj -c Release -r $RuntimeIdentifier --self-contained true `
         -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o $appStage
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish of MultiBox failed" }
 
@@ -112,7 +112,7 @@ Remove-Stale -Path $setupOut -Recurse
 Remove-Stale -Path $finalExe
 Remove-Stale -Path $finalHash
 
-dotnet publish setup\MultiBox.Setup.csproj -c Release -r win-x64 --self-contained true `
+dotnet publish setup\MultiBox.Setup.csproj -c Release -r $RuntimeIdentifier --self-contained true `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
     -p:DebugType=None -p:DebugSymbols=false `
     -p:EnableCompressionInSingleFile=true -p:EmbedPayload=true -o $setupOut
