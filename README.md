@@ -210,10 +210,10 @@ dotnet build -c Release
 dotnet publish MultiBox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish-x64
 
 # Native Windows ARM64
- dotnet publish MultiBox.csproj -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -o ./publish-arm64
+dotnet publish MultiBox.csproj -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -o ./publish-arm64
 
 # Architecture-specific setup installer (default is win-x64)
- pwsh -File ./build-setup.ps1 -RuntimeIdentifier win-arm64
+pwsh -File ./build-setup.ps1 -RuntimeIdentifier win-arm64
 
 # Architecture-specific portable ZIP
  pwsh -File ./build-release.ps1 -RuntimeIdentifier win-arm64
